@@ -157,7 +157,7 @@ bool AccelerationLimitedPlugin::initialize(rclcpp::Node::SharedPtr node, moveit:
   // Declare and get parameters
   if (!node_->has_parameter("update_period"))
   {
-    node_->declare_parameter("update_period", 0.01);
+    node_->declare_parameter("update_period", 0.02);
   }
   node_->get_parameter("update_period", update_period_);
 

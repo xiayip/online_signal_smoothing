@@ -142,8 +142,11 @@ bool ButterworthFilterPlugin::doSmoothing(std::vector<double>& positions)
   }
   for (size_t i = 0; i < num_positions; ++i)
   {
-    // Lowpass filter the position command
-    positions[i] = position_filters_.at(i).filter(positions[i]);
+    const double before = positions[i];
+    const double after = position_filters_.at(i).filter(positions[i]);
+    positions[i] = after;
+
+    // RCLCPP_INFO(node_->get_logger(), "Butterworth joint %zu in: %.6f out: %.6f", i, before, after);
   }
   return true;
 }
